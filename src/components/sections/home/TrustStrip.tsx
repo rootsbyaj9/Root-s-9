@@ -25,10 +25,10 @@ import type { SanityHomePageData } from "@/types/sanity";
 
 // ── Stat data ──────────────────────────────────────────────────────────────
 const STATS = [
-  { id: "years",           target: 8,   display: "8+",    suffix: "+",  label: "Years of Craft",      decimals: 0 },
-  { id: "rating",          target: 4.8, display: "4.8/5", suffix: "/5", label: "Client Rating",       decimals: 1 },
-  { id: "locations",       target: 3,   display: "3",     suffix: "",   label: "Salon Locations",     decimals: 0 },
-  { id: "reviews",         target: 1.6, display: "1.6k+", suffix: "k+", label: "Happy Reviews",       decimals: 1 },
+  { id: "years",     target: 2018, display: "2018",  suffix: "",   label: "Serving Since",   decimals: 0, animate: false },
+  { id: "rating",    target: 4.8,  display: "4.8/5", suffix: "/5", label: "Google Rating",   decimals: 1, animate: true },
+  { id: "locations", target: 3,    display: "3",     suffix: "",   label: "Branches",        decimals: 0, animate: true },
+  { id: "reviews",   target: 1.6,  display: "1.6k+", suffix: "k+", label: "Google Reviews",  decimals: 1, animate: true },
 ];
 // ──────────────────────────────────────────────────────────────────────────
 
@@ -65,10 +65,7 @@ export default function TrustStrip({ homePageData = {} as SanityHomePageData, ac
           let targetValue = stat.target;
           let displayValue: string = stat.display;
           if (homePageData) {
-            if (stat.id === "years" && homePageData.statYears) {
-              targetValue = homePageData.statYears || targetValue;
-              displayValue = `${targetValue}+`;
-            } else if (stat.id === "rating" && homePageData.statRating) {
+            if (stat.id === "rating" && homePageData.statRating) {
               targetValue = homePageData.statRating || targetValue;
               displayValue = `${targetValue}/5`;
             } else if (stat.id === "locations") {
@@ -86,7 +83,7 @@ export default function TrustStrip({ homePageData = {} as SanityHomePageData, ac
         
         numElements.forEach((el, index) => {
           const stat = activeStats[index];
-          if (!stat) return;
+          if (!stat || !stat.animate) return;
           
           const proxy = { val: 0 };
           gsap.to(proxy, {
@@ -123,7 +120,6 @@ export default function TrustStrip({ homePageData = {} as SanityHomePageData, ac
         <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 w-full">
           {STATS.map((baseStat, index) => {
             const displayValue = homePageData ? (
-              baseStat.id === "years" && homePageData.statYears ? `${homePageData.statYears}+` :
               baseStat.id === "rating" && homePageData.statRating ? `${homePageData.statRating}/5` :
               baseStat.id === "locations" ? `${activeLocationsCount || homePageData.statLocations || baseStat.target}` :
               baseStat.id === "reviews" && homePageData.statReviews ? `${homePageData.statReviews}k+` :
@@ -157,7 +153,7 @@ export default function TrustStrip({ homePageData = {} as SanityHomePageData, ac
                 </span>
 
                 {/* Label */}
-                <span className="font-sans text-[9px] sm:text-[10px] lg:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-white/50 font-medium">
+                <span className="font-sans text-[10px] lg:text-xs uppercase tracking-[0.08em] text-white/60 font-medium">
                   {baseStat.label}
                 </span>
               </div>

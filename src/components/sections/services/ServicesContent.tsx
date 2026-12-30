@@ -181,31 +181,26 @@ function CategoryCard({ cat }: { cat: ServiceCategory }) {
 
   return (
     <div
-      className="category-card group relative flex flex-col bg-parchment border border-obsidian/8 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-obsidian/5 hover:border-roots-orange/30 hover:-translate-y-1"
+      className="category-card group relative flex flex-col bg-parchment border border-obsidian/10 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-md hover:border-roots-orange/40"
     >
       {/* Image area */}
       {cat.imageUrl ? (
-        <div className="relative w-full aspect-[4/3] overflow-hidden">
+        <div className="relative w-full aspect-[4/5] overflow-hidden">
           <Image
             src={cat.imageUrl}
             alt={cat.imageAlt || cat.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            style={{ objectPosition }}
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            style={cat.imageHotspot ? { objectPosition } : undefined}
           />
           {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/25 to-transparent" />
         </div>
       ) : (
-        <div className="relative w-full aspect-[4/3] bg-gradient-to-br from-linen to-[#EDE3D5] flex items-center justify-center overflow-hidden">
-          {/* #EDE3D5 is a slightly deeper linen shade used only for this placeholder gradient.
-               Not a global brand token — it appears only in this one context. */}
-          {/* Decorative circle */}
-          <div className="absolute w-32 h-32 rounded-full bg-roots-orange/5 -top-8 -right-8" />
-          <div className="absolute w-24 h-24 rounded-full bg-roots-orange/5 -bottom-6 -left-6" />
+        <div className="relative w-full aspect-[4/5] bg-linen flex items-center justify-center overflow-hidden">
           {/* Icon */}
-          <span className="relative z-10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+          <span className="relative z-10 transition-transform duration-300 group-hover:scale-105">
             {icon}
           </span>
         </div>
@@ -257,31 +252,31 @@ const TAB_META: Record<
 > = {
   womens: {
     label: "Women's Menu",
-    eyebrow: "CURATED FOR HER",
+    eyebrow: "FOR WOMEN",
     heading: "Women's Menu.",
     description:
-      "From essential grooming to complete transformations. Experience personalized care with premium products and expert artistry.",
+      "Cuts, colour, facials, waxing, and everyday grooming for women.",
   },
   mens: {
     label: "Men's Menu",
-    eyebrow: "DISTINCTIVE GROOMING",
+    eyebrow: "FOR MEN",
     heading: "Men's Menu.",
     description:
-      "Tailored cuts, precision shaves, and advanced skincare designed specifically for men.",
+      "Haircuts, beard styling, facials, and grooming services for men.",
   },
   bridal: {
     label: "Bridal Makeover",
-    eyebrow: "THE BIG DAY",
+    eyebrow: "BRIDAL",
     heading: "Bridal Makeover.",
     description:
-      "Complete bridal transformations tailored for your special day — from HD makeup to elegant hairstyles and nail art.",
+      "HD makeup, saree draping, hair styling, and pre-bridal care for your wedding day.",
   },
   tattoo: {
     label: "Tattoo Artistry",
-    eyebrow: "PERMANENT ART",
+    eyebrow: "TATTOO",
     heading: "Tattoo Artistry.",
     description:
-      "Fine-line precision. Realism artistry. Permanent marks worth wearing.",
+      "Fine-line, realism, cover-ups, and custom tattoo designs.",
   },
   nails: {
     label: "Nail Art & Styling",
@@ -448,10 +443,10 @@ export default function ServicesContent({
                 tabIndex={isSelected ? 0 : -1}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 onClick={() => handleTabClick(tab)}
-                className={`inline-flex items-center justify-center font-sans text-[12px] uppercase tracking-[0.05em] px-6 py-[10px] rounded-md transition-colors whitespace-nowrap flex-shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-roots-orange ${
+                className={`inline-flex items-center justify-center font-sans text-[12px] uppercase tracking-[0.06em] px-6 py-[10px] rounded-sm transition-colors whitespace-nowrap flex-shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-roots-orange ${
                   isSelected
-                    ? "bg-roots-orange text-parchment border border-roots-orange shadow-sm"
-                    : "border border-[#E8D4BE] text-obsidian/60 hover:text-obsidian hover:border-obsidian/30"
+                    ? "bg-roots-orange text-parchment border border-roots-orange"
+                    : "border border-[#E8D4BE] text-obsidian/70 hover:text-obsidian hover:border-obsidian/30"
                 }`}
               >
                 {TAB_META[tab].label}
@@ -466,8 +461,7 @@ export default function ServicesContent({
         <div className="container mx-auto px-6 md:px-16 max-w-[1400px]">
           {/* Section header */}
           <div className="mb-12 md:mb-16 text-center md:text-left">
-            <span className="eyebrow">{meta.eyebrow}</span>
-            <h2 className="font-serif text-[40px] md:text-[52px] text-obsidian mt-2">
+            <h2 className="font-serif text-[40px] md:text-[52px] text-obsidian">
               {meta.heading}
             </h2>
             <p className="font-sans text-[16px] text-obsidian/55 max-w-[560px] mt-4 mx-auto md:mx-0 leading-relaxed">

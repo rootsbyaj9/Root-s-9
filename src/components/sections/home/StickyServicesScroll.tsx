@@ -109,7 +109,7 @@ const SERVICES: ServiceItem[] = [
     id: "facials-skincare",
     title: "Premium Facials & Skincare",
     description:
-      "Glow from within with our range of international facials. From hydrating cleanup to anti-aging rituals, we customize everyday treatment to your skin type. We use top-tier dermocosmetic brands to target acne, pigmentation, and dullness effectively.",
+      "Hydrating cleanups, O3+ facials, and anti-aging skin care tailored to your skin type. We customize every treatment to target acne, pigmentation, and dullness.",
     image:
       "https://res.cloudinary.com/dlajlrod8/image/upload/f_auto/q_auto/c_auto,g_auto,w_1200/v1/ally21/images/spa-treatment",
     alt: "Premium Facials & Skincare",
@@ -220,13 +220,9 @@ export default function StickyServicesScroll({ cmsImages }: Props) {
           <div className="flex flex-col lg:gap-24 lg:py-12 -mt-[4vh] lg:mt-0">
             
             {/* Header Block */}
-            <div className="mb-8 lg:mb-0 bg-parchment/95 backdrop-blur-sm lg:bg-transparent p-6 lg:p-0 rounded-2xl shadow-sm lg:shadow-none border border-obsidian/[0.08] lg:border-none">
-              <span className="block text-xs font-bold tracking-[0.2em] uppercase text-roots-orange mb-4">
-                Why Choose Root&apos;s
-              </span>
+            <div className="mb-8 lg:mb-0 bg-parchment lg:bg-transparent p-6 lg:p-0 rounded-lg border border-obsidian/[0.08] lg:border-none">
               <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-obsidian leading-[1.1]">
-                Defining Beauty <br /> Standards in <br />{" "}
-                <span className="italic text-warm-gray">Hyderabad.</span>
+                What We Do Best
               </h2>
             </div>
 
@@ -240,10 +236,10 @@ export default function StickyServicesScroll({ cmsImages }: Props) {
                 <div
                   id={`service-block-${service.id}`}
                   className={cn(
-                    "transition-all duration-500 py-8 px-6 lg:px-0 bg-parchment rounded-t-3xl lg:rounded-none shadow-[0_-8px_30px_-8px_rgba(23,18,15,0.12)] lg:shadow-none border-t lg:border-t-0 border-obsidian/[0.08]",
+                    "transition-opacity duration-500 py-8 px-6 lg:px-0 bg-parchment rounded-t-lg lg:rounded-none shadow-md lg:shadow-none border-t lg:border-t-0 border-obsidian/[0.08]",
                     activeId === service.id
                       ? "opacity-100"
-                      : "lg:opacity-30 lg:blur-[1px]"
+                      : "lg:opacity-35"
                   )}
                 >
                   <h3 className="font-serif text-3xl md:text-4xl text-obsidian mb-6">
@@ -261,7 +257,7 @@ export default function StickyServicesScroll({ cmsImages }: Props) {
           </div>
 
           {/* RIGHT COLUMN: DESKTOP STICKY IMAGE (hidden lg:block) ───────── */}
-          <div className="hidden lg:block relative h-[calc(100vh-120px)] sticky top-20 rounded-3xl overflow-hidden bg-linen shadow-2xl border border-obsidian/[0.08]">
+          <div className="hidden lg:block relative h-[calc(100vh-120px)] sticky top-20 rounded-lg overflow-hidden bg-linen border border-obsidian/[0.08]">
             {SERVICES.map((service) => (
               <img
                 key={service.id}
@@ -269,16 +265,15 @@ export default function StickyServicesScroll({ cmsImages }: Props) {
                 alt={service.alt}
                 decoding="async"
                 className={cn(
-                  "absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out brightness-100 contrast-100",
+                  "absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out brightness-100 contrast-100",
                   activeId === service.id ? "opacity-100" : "opacity-0"
                 )}
                 style={{ objectPosition: getObjectPosition(service, false) }}
               />
             ))}
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-8 left-8 text-parchment z-10">
-              <p className="text-xs font-bold tracking-widest uppercase mb-2 bg-obsidian/85 backdrop-blur-md inline-flex items-center px-3.5 py-1.5 rounded-full border border-parchment/15 shadow-lg">
-                <span className="w-1.5 h-1.5 rounded-full bg-roots-orange mr-2 inline-block" />
+            <div className="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-6 left-6 text-parchment z-10">
+              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase bg-obsidian/90 inline-flex items-center px-3 py-1.5 rounded-sm border border-parchment/15">
                 Featured Service
               </p>
             </div>

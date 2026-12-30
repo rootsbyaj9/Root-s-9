@@ -23,14 +23,13 @@ export default function TransformationsClient({ cmsTransformations = [] }: Trans
       {/* 1 — Page header */}
       <section className="pt-28 md:pt-32 pb-0 bg-parchment">
         <div className="container mx-auto px-6 md:px-16 max-w-7xl text-center">
-          <span className="eyebrow block mb-3 text-roots-orange tracking-[0.2em]">OUR PORTFOLIO</span>
+          <span className="eyebrow block mb-3 text-roots-orange">OUR PORTFOLIO</span>
           <h1 className="font-serif text-5xl md:text-7xl text-obsidian leading-[1.0] mt-1 mb-3">
-            Real{' '}
+            Real Client{' '}
             <em className="text-obsidian/70">Results.</em>
           </h1>
           <p className="font-sans text-warm-gray text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-3">
-            Browse our gallery of stunning client transformations — each one a
-            story of craft, care, and confidence.
+            Hair colour, skin care, bridal looks and tattoos done at Root&apos;s The Family Salon.
           </p>
         </div>
       </section>

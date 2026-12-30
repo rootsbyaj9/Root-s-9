@@ -10,25 +10,12 @@ import SiteChrome from "@/components/layout/SiteChrome";
 import Script from "next/script";
 import { client } from "@/sanity/client";
 import { getSiteSettingsQuery, getLocationsQuery } from "@/sanity/lib/queries";
-import { Montaga, Cardo, Italianno, Outfit, Cormorant_Garamond } from "next/font/google";
-import localFont from "next/font/local";
+import { Italianno, Outfit, Cormorant_Garamond } from "next/font/google";
 
-const runethia = localFont({
-  src: "./fonts/Runethia.otf",
-  variable: "--font-runethia",
-  display: "swap",
-});
-
-const runiga = localFont({
-  src: "./fonts/Runiga.otf",
-  variable: "--font-runiga",
-  display: "swap",
-});
-
-const montaga = Montaga({
+const italianno = Italianno({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-montaga",
+  variable: "--font-italianno",
   display: "swap",
 });
 
@@ -37,21 +24,6 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-cormorant",
-  display: "swap",
-});
-
-const cardo = Cardo({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-cardo",
-  display: "swap",
-});
-
-const italianno = Italianno({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-italianno",
   display: "swap",
 });
 
@@ -66,32 +38,32 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.rootssalons.in";
 
 export const metadata = {
-  title: "Root's — Hyderabad's premium family salon",
+  title: "Root's The Family Salon | Hyderabad",
   description:
-    "Root's is Hyderabad's premium family salon — expert hair, skin, bridal and tattoo services in Uppal, Tarnaka, and Yamjal.",
+    "Root's The Family Salon in Hyderabad. Hair, skin, bridal and tattoo services in Uppal, Tarnaka and Yamjal.",
   metadataBase: new URL(BASE_URL),
   openGraph: {
     type: "website",
     siteName: "Root's The Family Salon",
-    title: "Root's — Hyderabad's premium family salon",
+    title: "Root's The Family Salon | Hyderabad",
     description:
-      "Root's is Hyderabad's premium family salon — expert hair, skin, bridal and tattoo services in Uppal, Tarnaka, and Yamjal.",
+      "Root's The Family Salon in Hyderabad. Hair, skin, bridal and tattoo services in Uppal, Tarnaka and Yamjal.",
     locale: "en_IN",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Root's — Hyderabad's premium family salon",
+        alt: "Root's The Family Salon in Hyderabad",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Root's — Hyderabad's premium family salon",
+    title: "Root's The Family Salon | Hyderabad",
     description:
-      "Root's is Hyderabad's premium family salon — expert hair, skin, bridal and tattoo services in Hyderabad.",
+      "Root's The Family Salon in Hyderabad. Hair, skin, bridal and tattoo services.",
     images: ["/opengraph-image.png"],
   },
   icons: {
@@ -270,7 +242,7 @@ export default async function RootLayout({
   const branches = Array.from(new Set(rawBranches)) as string[];
 
   return (
-    <html lang="en" className={`${runethia.variable} ${runiga.variable} ${montaga.variable} ${cormorant.variable} ${cardo.variable} ${italianno.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${italianno.variable} ${outfit.variable}`}>
       <head>
         {/* ── Preconnect to external origins ── */}
         <link rel="preconnect" href="https://cdn.sanity.io" />

@@ -19,13 +19,13 @@ import type { SanityAboutPageData } from '@/types/sanity';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "About Root's Family Salon | Anikanth Jadhav, Hyderabad",
+  title: "About Root's The Family Salon | Anikanth Jadhav, Hyderabad",
   description:
-    "Founded by Anikanth Jadhav, Root's has been Hyderabad's trusted family salon for 8+ years. Hair, skin, bridal and tattoo under one roof at Uppal and Tarnaka.",
+    "Founded by Anikanth Jadhav, Root's The Family Salon has served families in Hyderabad since 2018. Hair, skin, bridal and tattoo services at Uppal, Tarnaka and Yamjal.",
   openGraph: {
-    title: "About Root's Family Salon | Anikanth Jadhav, Hyderabad",
+    title: "About Root's The Family Salon | Anikanth Jadhav, Hyderabad",
     description:
-      "Founded by Anikanth Jadhav. 8+ years trusted in Hyderabad. Hair, skin, bridal and tattoo under one roof.",
+      "Founded by Anikanth Jadhav. Serving Hyderabad families since 2018 across Uppal, Tarnaka and Yamjal.",
     type: 'website',
   },
 };
@@ -61,7 +61,7 @@ export default async function AboutPage() {
 
       <CTASection
         heading="Come meet us in person."
-        subtext="Book a complimentary consultation at either of our branches. Let's talk about what a transformation looks like for you."
+        subtext="Book a complimentary consultation at any of our three branches. Let's talk about what works best for you."
         ctaLabel="Book Appointment"
       />
     </>

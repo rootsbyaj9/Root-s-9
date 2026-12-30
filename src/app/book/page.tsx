@@ -8,9 +8,9 @@ import type { BookingServiceRecord } from '@/fixtures/types';
 export const revalidate = 0; // never cache — booking page must always be fresh
 
 export const metadata: Metadata = {
-  title: "Book an Appointment — Root's Family Salon Hyderabad",
+  title: "Book an Appointment | Root's The Family Salon Hyderabad",
   description:
-    "Book a hair, skin, bridal, or grooming appointment at Root's The Family Salon. Choose from Uppal, Tarnaka, or Yamjal. Confirm in minutes.",
+    "Book a hair, skin, bridal or grooming appointment at Root's The Family Salon. Choose from Uppal, Tarnaka or Yamjal.",
   robots: { index: false }, // booking page — don't index
 };
 

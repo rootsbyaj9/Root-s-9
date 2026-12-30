@@ -99,6 +99,16 @@ export default function Hero({ homePageData = {} as SanityHomePageData }: HeroPr
     { scope: sectionRef }
   );
 
+  const rawHeadline = (homePageData?.heroHeadline || "Luxury Hair, Nail,").trim();
+  const headlineTop = /^luxury hair,\s*nail$/i.test(rawHeadline)
+    ? "Luxury Hair, Nail,"
+    : /^hair,\s*nail$/i.test(rawHeadline)
+      ? "Luxury Hair, Nail,"
+      : rawHeadline;
+  const headlineBottom = (homePageData?.heroHeadlineItalic || "Bridal & Beauty Salon").trim();
+  const rawEyebrow = (homePageData?.heroEyebrow || "").trim();
+  const heroEyebrow = rawEyebrow || "Hyderabad's Premium Family Salon";
+
   return (
     <section
       ref={sectionRef}
@@ -125,36 +135,38 @@ export default function Hero({ homePageData = {} as SanityHomePageData }: HeroPr
       </div>
 
       {/* ── Dark overlay — separate div keeps source image crisp ── */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/65 via-black/50 to-black/70" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/48 to-black/72" />
 
       {/* ── Central Typography & CTA ─────────────────────────────── */}
       <div
         ref={contentRef}
         className="relative z-20 text-center max-w-4xl px-6 md:px-8 mx-auto flex flex-col items-center pointer-events-auto"
       >
-        {/* Eyebrow */}
-        <span className="eyebrow-text font-sans uppercase tracking-[0.18em] text-[11px] font-semibold mb-7 block"
-          style={{ color: "#f0a46c" }}>
-          {homePageData?.heroEyebrow || "Hyderabad's Premier Family Salon"}
+        {/* Eyebrow — emphasized positioning line */}
+        <span
+          className="eyebrow-text font-sans uppercase tracking-[0.1em] text-xs sm:text-[13px] font-semibold mb-6 inline-flex items-center gap-3 px-4 py-1.5 rounded-sm border border-[#f2c19f]/40 bg-obsidian/55"
+          style={{ color: "#f2c19f" }}
+        >
+          <span className="w-4 h-px bg-[#d96b1f]" aria-hidden="true" />
+          {heroEyebrow}
+          <span className="w-4 h-px bg-[#d96b1f]" aria-hidden="true" />
         </span>
 
         {/* Single editorial headline — Italianno calligraphy script */}
         <h1
-          className="font-script font-normal text-[clamp(44px,10.5vw,130px)] leading-[1.05] tracking-wide mb-6 drop-shadow-lg px-2"
+          className="font-script font-normal text-[clamp(44px,10.5vw,130px)] leading-[1.05] tracking-wide mb-6 px-2"
           style={{ color: "#fffdf9" }}
         >
-          <span className="block">
-            {homePageData?.heroHeadline || "Luxury Hair, Nail"}
-          </span>
+          <span className="block">{headlineTop}</span>
           <span className="block" style={{ color: "#fffdf9", opacity: 0.95 }}>
-            {homePageData?.heroHeadlineItalic || "Bridal & Beauty Salon"}
+            {headlineBottom}
           </span>
         </h1>
 
         {/* Supporting line */}
         <p className="subtitle-text font-sans text-sm md:text-base max-w-xl mb-10 leading-relaxed"
-          style={{ color: "rgba(255,253,249,0.6)" }}>
-          {"Three locations across Hyderabad — Uppal, Tarnaka & Yamjal"}
+          style={{ color: "rgba(255,253,249,0.75)" }}>
+          Three locations in Hyderabad: Uppal, Tarnaka and Yamjal
         </p>
 
         {/* Equal-height CTAs — hidden on mobile and tablet (bottom bar handles them) */}

@@ -15,12 +15,12 @@ import { client } from '@/sanity/client';
 import { getSiteSettingsQuery } from '@/sanity/lib/queries';
 
 export const metadata: Metadata = {
-  title: "Client Reviews | Root's Salon Hyderabad | 1600+ Happy Clients",
+  title: "Client Reviews | Root's The Family Salon Hyderabad",
   description:
-    "Read 1600+ real Google reviews for Root's Family Salon Hyderabad. Rated 4.8★ across our Uppal and Tarnaka branches.",
+    "Read 1,600+ real Google reviews for Root's The Family Salon in Hyderabad. Rated 4.8 out of 5 across Uppal, Tarnaka and Yamjal.",
   openGraph: {
-    title: "Client Reviews | Root's Salon Hyderabad",
-    description: "1600+ real Google reviews. Rated 4.8★ across Uppal and Tarnaka branches.",
+    title: "Client Reviews | Root's The Family Salon Hyderabad",
+    description: "1,600+ real Google reviews across our Uppal, Tarnaka and Yamjal branches.",
     type: 'website',
   },
 };

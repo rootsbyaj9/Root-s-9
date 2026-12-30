@@ -43,9 +43,7 @@
   /* Typography */
   --font-sans: var(--font-outfit), sans-serif;  /* body, UI, buttons, labels — clean geometric */
   --font-ui:   var(--font-outfit), sans-serif;  /* buttons, labels, nav — clean geometric */
-  --font-serif: var(--font-cormorant), var(--font-cardo), Georgia, serif;
-  --font-runethia: var(--font-runethia), cursive;
-  --font-runiga: var(--font-runiga), serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-script: var(--font-italianno), cursive;
 
   /* Border Radius */
@@ -62,7 +60,6 @@
   --animate-infinite-scroll-up: infinite-scroll-up 40s linear infinite;
   --animate-infinite-scroll-down: infinite-scroll-down 40s linear infinite;
   --animate-marquee-horizontal: marquee-horizontal 35s linear infinite;
-  --animate-shimmer: shimmer 2.5s ease-in-out infinite;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -129,34 +126,34 @@ body {
 ═══════════════════════════════════════════════════════════ */
 @layer components {
 
-  /* Primary CTA button — solid orange, no animated glow */
+  /* Primary CTA button — solid orange, flat editorial elevation */
   .btn-primary {
     display: inline-block;
     position: relative;
     background: var(--root-orange);
     color: var(--root-paper);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 16px 40px;
     font-family: var(--font-ui);
     font-weight: 700;
     font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     transition: background 200ms ease, transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     white-space: nowrap;
     border: none;
-    box-shadow: 0 4px 14px rgba(217, 107, 31, 0.35), 0 1px 4px rgba(0,0,0,0.12);
+    box-shadow: 0 1px 2px rgba(23, 18, 15, 0.08);
 
     &:hover {
       background: var(--root-orange-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(217, 107, 31, 0.40), 0 2px 6px rgba(0,0,0,0.14);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(23, 18, 15, 0.14);
     }
 
     &:active {
       transform: translateY(0) scale(0.98);
-      box-shadow: 0 3px 10px rgba(217, 107, 31, 0.30);
+      box-shadow: 0 1px 2px rgba(23, 18, 15, 0.1);
     }
   }
 
@@ -166,13 +163,13 @@ body {
     border: 1.5px solid var(--root-ink);
     background-color: transparent;
     color: var(--root-ink);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 16px 40px;
     font-family: var(--font-ui);
     font-weight: 600;
     font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     white-space: nowrap;
@@ -181,8 +178,8 @@ body {
       background-color: var(--root-ink) !important;
       color: var(--root-paper) !important;
       border-color: var(--root-ink) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(23, 18, 15, 0.22);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(23, 18, 15, 0.14);
     }
   }
 
@@ -192,13 +189,13 @@ body {
     border: 1.5px solid rgba(255, 253, 249, 0.65);
     background-color: transparent;
     color: var(--root-paper);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 16px 40px;
     font-family: var(--font-ui);
     font-weight: 600;
     font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     white-space: nowrap;
@@ -207,19 +204,19 @@ body {
       background-color: var(--root-paper);
       color: var(--root-ink);
       border-color: var(--root-paper);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 253, 249, 0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(23, 18, 15, 0.18);
     }
   }
 
-  /* Eyebrow label — used above every section heading */
+  /* Eyebrow label — used above section headings */
   .eyebrow {
     display: block;
     font-family: var(--font-ui);
     font-weight: 600;
     font-size: 0.6875rem;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     color: #7A3410;
     margin-bottom: 0.5rem;
   }
@@ -241,17 +238,6 @@ body {
 /* ═══════════════════════════════════════════════════════════
    KEYFRAMES
 ═══════════════════════════════════════════════════════════ */
-@keyframes slow-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  70%, 100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
 @keyframes infinite-scroll-up {
   0% {
     transform: translateY(0%);
@@ -285,15 +271,6 @@ body {
 }
 .review-marquee-track:hover {
   animation-play-state: paused;
-}
-
-@keyframes shimmer {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
 /* flow-gradient removed — btn-primary uses solid color now */

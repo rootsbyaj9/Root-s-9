@@ -27,13 +27,13 @@ import { client } from "@/sanity/client";
 import { getHomePageQuery, getServiceCategoriesQuery, getLocationsQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Root's — Hyderabad's premium family salon",
+  title: "Root's The Family Salon | Hyderabad",
   description:
-    "Root's is Hyderabad's premium family salon — expert hair, skin, bridal and tattoo services at Uppal, Tarnaka, and Yamjal. Book your appointment today.",
+    "Root's The Family Salon offers hair, skin, bridal and tattoo services at Uppal, Tarnaka and Yamjal in Hyderabad. Book your appointment today.",
   openGraph: {
-    title: "Root's — Hyderabad's premium family salon",
+    title: "Root's The Family Salon | Hyderabad",
     description:
-      "Root's is Hyderabad's premium family salon — expert hair, skin, bridal and tattoo services at Uppal, Tarnaka, and Yamjal.",
+      "Root's The Family Salon offers hair, skin, bridal and tattoo services at Uppal, Tarnaka and Yamjal in Hyderabad.",
     type: "website",
   },
 };

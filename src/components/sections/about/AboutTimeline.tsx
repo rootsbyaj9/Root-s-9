@@ -9,9 +9,9 @@ import SectionHeader from "@/components/ui/SectionHeader";
 gsap.registerPlugin(ScrollTrigger);
 
 const DEFAULT_MILESTONES = [
-  { year: "2018", event: "Founded in Hyderabad with one vision — bring premium salon quality to every family." },
-  { year: "2022", event: "Crossed 1,000+ loyal clients. Expanded skin and tattoo services." },
-  { year: "2026", event: "Third branch opening in 3 days — a milestone built on trust, craft, and community." },
+  { year: "2018", event: "Opened our first family salon in Uppal, Hyderabad." },
+  { year: "2022", event: "Expanded to Tarnaka with a full bridal studio and tattoo artistry." },
+  { year: "2026", event: "Opened our third branch at Yamjal Road serving families across Hyderabad." },
 ];
 
 interface AboutTimelineProps {
@@ -23,7 +23,14 @@ export default function AboutTimeline({
   heading = "Eight years of growing together.",
   milestones: rawMilestones,
 }: AboutTimelineProps) {
-  const milestones = rawMilestones ?? DEFAULT_MILESTONES;
+  const milestones = (rawMilestones ?? DEFAULT_MILESTONES).map((m) => ({
+    ...m,
+    event: m.event
+      .replace(/Opened first ever premium family salon opened in Uppal\.?/i, "Opened our first family salon in Uppal.")
+      .replace(/\s{2,}/g, " ")
+      .replace(/across Hyderabad$/, "across Hyderabad.")
+      .trim(),
+  }));
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
   const milestonesRef = useRef<HTMLDivElement>(null);
@@ -101,7 +108,7 @@ export default function AboutTimeline({
                 }`}
               >
                 <div className={`md:[direction:ltr] ${i % 2 === 0 ? "md:text-right" : ""}`}>
-                  <span className="font-serif text-6xl md:text-8xl text-roots-orange/20 leading-none block drop-shadow-md">
+                  <span className="font-serif text-6xl md:text-8xl text-roots-orange/25 leading-none block">
                     {m.year}
                   </span>
                 </div>

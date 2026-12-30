@@ -29,7 +29,7 @@ interface BlogClientProps {
 
 function CategoryPill({ label }: { label: string }) {
   return (
-    <span className="inline-block font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-roots-orange bg-roots-orange/10 px-2.5 py-1 rounded-full">
+    <span className="inline-block font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-roots-orange bg-roots-orange/10 px-2.5 py-1 rounded-sm">
       {label}
     </span>
   );
@@ -85,8 +85,7 @@ export default function BlogClient({ posts = [] }: BlogClientProps) {
             ))}
           </h1>
           <p className="font-sans text-warm-gray text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-            Expert tips, honest product reviews, and insider guides from the
-            Root&apos;s team — written to help you look great between visits.
+            Hair care tips, skin advice and guides from the Root&apos;s The Family Salon team.
           </p>
         </div>
       </section>
@@ -97,7 +96,7 @@ export default function BlogClient({ posts = [] }: BlogClientProps) {
         return (
           <section className="bg-linen pt-8 pb-16">
             <div className="container mx-auto px-6 md:px-16 max-w-7xl">
-              <div className="bg-parchment rounded-3xl overflow-hidden border border-obsidian/[0.06] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)]">
+              <div className="bg-parchment rounded-lg overflow-hidden border border-obsidian/[0.08]">
                 <div className="grid md:grid-cols-2">
                   {/* Image Panel */}
                   <div className="relative aspect-square md:aspect-auto">
@@ -157,7 +156,7 @@ export default function BlogClient({ posts = [] }: BlogClientProps) {
             {formattedPosts.length> 1 && formattedPosts.slice(1).map((post) => (
               <div className="fade-element" key={post.slug}>
                 <div className="group block h-full cursor-default">
-                  <article className="bg-parchment rounded-2xl overflow-hidden border border-obsidian/[0.06] hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
+                  <article className="bg-parchment rounded-lg overflow-hidden border border-obsidian/[0.08] hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
                     
                     <div className="aspect-[4/3] overflow-hidden relative">
                       <Link href={`/blog/${post.slug}`} className="block w-full h-full transform transition-transform duration-[600ms] group-hover:scale-[1.04]">
@@ -211,7 +210,7 @@ export default function BlogClient({ posts = [] }: BlogClientProps) {
 
       <CTASection
         heading="Questions about your hair or skin?"
-        subtext="Chat with our team on WhatsApp — we're happy to advise before you even book."
+        subtext="Chat with our team on WhatsApp. We're happy to help before you book."
         ctaLabel="Chat With Us"
  />
     </div>

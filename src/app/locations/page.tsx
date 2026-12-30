@@ -20,13 +20,13 @@ import { client } from '@/sanity/client';
 import { getLocationsQuery } from '@/sanity/lib/queries';
 
 export const metadata: Metadata = {
-  title: "Salon Near Me in Uppal, Tarnaka & Yamjal Hyderabad | Root's",
+  title: "Salon Near Me in Uppal, Tarnaka & Yamjal | Root's The Family Salon",
   description:
-    "Find Root's Family Salon near you. Three premium branches in Hyderabad — Uppal (Peerzadiguda Road), Tarnaka (South Lallaguda), and Yamjal. Open Mon–Sun 10AM–9PM.",
+    "Find Root's The Family Salon near you. Three Hyderabad branches: Uppal (Peerzadiguda Road), Tarnaka (South Lallaguda) and Yamjal. Open daily 10 AM to 9 PM.",
   openGraph: {
-    title: "Salon Near Me in Uppal, Tarnaka & Yamjal Hyderabad | Root's",
+    title: "Salon Near Me in Uppal, Tarnaka & Yamjal | Root's The Family Salon",
     description:
-      "Three premium branches in Hyderabad — Uppal, Tarnaka, and Yamjal. Open Mon–Sun 10AM–9PM.",
+      "Three branches in Hyderabad: Uppal, Tarnaka and Yamjal. Open daily 10 AM to 9 PM.",
     type: 'website',
   },
 };

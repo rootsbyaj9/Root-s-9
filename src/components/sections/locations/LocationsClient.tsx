@@ -75,7 +75,7 @@ function BranchMedia({ branch }: { branch: SanityLocation }) {
           <button
             type="button"
             onClick={() => setShowMap(true)}
-            className="absolute bottom-4 right-4 z-10 bg-parchment/95 hover:bg-parchment text-obsidian text-xs font-sans font-medium px-3.5 py-2 rounded-full shadow-md backdrop-blur-sm flex items-center gap-1.5 transition-all cursor-pointer"
+            className="absolute bottom-4 right-4 z-10 bg-parchment hover:bg-linen text-obsidian text-xs font-sans font-medium px-3.5 py-2 rounded-sm shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>🗺️</span> View Map
           </button>
@@ -93,7 +93,7 @@ function BranchMedia({ branch }: { branch: SanityLocation }) {
             <button
               type="button"
               onClick={() => setShowMap(false)}
-              className="absolute bottom-4 right-4 z-10 bg-parchment/95 hover:bg-parchment text-obsidian text-xs font-sans font-medium px-3.5 py-2 rounded-full shadow-md backdrop-blur-sm flex items-center gap-1.5 transition-all cursor-pointer"
+              className="absolute bottom-4 right-4 z-10 bg-parchment hover:bg-linen text-obsidian text-xs font-sans font-medium px-3.5 py-2 rounded-sm shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>📸</span> View Photo
             </button>
@@ -152,7 +152,7 @@ export default function LocationsClient({ locationsData = [] }: { locationsData?
             <em className="text-roots-orange">near you.</em>
           </h1>
           <p className="hero-text font-sans text-warm-gray text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-            Leading salons across Hyderabad — pick the branch closest to your home and step into your best version.
+            Three branches across Hyderabad. Pick the one closest to you.
           </p>
         </div>
       </section>
@@ -173,10 +173,10 @@ export default function LocationsClient({ locationsData = [] }: { locationsData?
               return (
               <div 
                 key={branch._id || idx} 
-                className="location-card bg-parchment rounded-2xl overflow-hidden border border-obsidian/[0.06] flex flex-col md:flex-row hover:shadow-2xl transition-shadow duration-500 relative"
+                className="location-card bg-parchment rounded-lg overflow-hidden border border-obsidian/[0.08] flex flex-col md:flex-row hover:shadow-md transition-shadow duration-300 relative"
               >
                 {branch.isNew && (
-                  <div className="absolute top-0 right-0 bg-roots-orange text-parchment px-4 py-1 text-xs font-sans tracking-widest uppercase z-10">
+                  <div className="absolute top-3 left-3 bg-roots-orange text-parchment px-3 py-1 rounded-sm text-[10px] font-sans font-semibold tracking-[0.08em] uppercase z-10">
                     New
                   </div>
                 )}

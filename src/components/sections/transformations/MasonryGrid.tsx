@@ -160,7 +160,7 @@ function BentoCard({ item }: { item: TransformationItem }) {
       </div>
       {/* Category badge on hover */}
       <div className="absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/30 transition-all duration-300 flex items-end p-4">
-        <span className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 font-sans text-[10px] font-semibold uppercase tracking-[0.15em] text-parchment bg-roots-orange px-3 py-1.5 rounded-full pointer-events-none">
+        <span className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-parchment bg-roots-orange px-3 py-1.5 rounded-sm pointer-events-none">
           {item.label.split(' ').slice(0, 2).join(' ')}
         </span>
       </div>

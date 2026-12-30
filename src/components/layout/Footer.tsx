@@ -34,7 +34,12 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
 
   const socialIg = settings?.socialInstagram || "https://www.instagram.com/roots_by_aj";
   const socialFb = settings?.socialFacebook || "https://www.facebook.com/anikanth.jadhav.1";
-  const tagline = settings?.footerTagline || "Hyderabad's family salon premium hair, skin, and beauty. Crafted for every generation.";
+  const rawTagline =
+    settings?.footerTagline ||
+    "Hyderabad's family salon. Premium hair, skin and beauty services for every generation.";
+  const tagline = rawTagline
+    .replace(/\s*,\s*premium/i, ". Premium")
+    .replace(/\s+,\s+/g, ", ");
 
   const SOCIAL = [
     {
@@ -67,11 +72,7 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
   ];
 
   return (
-    <footer data-theme="dark" className="relative bg-gradient-to-br from-zinc-900 via-obsidian to-black text-parchment pt-20 pb-10 overflow-hidden border-t border-roots-orange/20">
-      {/* ── Subtle background glow ── */}
-      <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[600px] h-[300px] bg-roots-orange/10 blur-[100px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[500px] h-[250px] bg-sky-900/10 blur-[100px] pointer-events-none rounded-full" />
-
+    <footer data-theme="dark" className="relative bg-obsidian text-parchment pt-20 pb-10 overflow-hidden border-t border-parchment/10">
       <div className="container mx-auto px-6 md:px-16 relative z-10">
 
         {/* ── 4-column grid ────────────────────────────────────────────────── */}
@@ -83,10 +84,10 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
             <div className="mb-5">
               <img
                 src="/logo-nobg2.svg"
-                alt="Root's Family Salon"
+                alt="Root's The Family Salon"
                 width="200"
                 height="100"
-                className="h-16 md:h-20 lg:h-[100px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(232,119,34,0.15)]"
+                className="h-16 md:h-20 lg:h-[100px] w-auto object-contain"
               />
             </div>
             <p className="font-sans text-sm text-parchment/60 max-w-xs leading-relaxed mb-8">
@@ -173,16 +174,12 @@ export default function Footer({ settings }: { settings: SiteSettings | null }) 
         <div className="border-t border-parchment/10 pt-8 mt-2 flex flex-col lg:grid lg:grid-cols-3 items-center gap-4 text-xs font-sans text-parchment/60">
           {/* Left: Copyright */}
           <p className="text-center lg:text-left">
-            © {currentYear} Root&apos;s Family Salon. All rights reserved.
+            © {currentYear} Root&apos;s The Family Salon. All rights reserved.
           </p>
 
           {/* Center: Skar Credit */}
           <div className="flex justify-center w-full">
-            <SkarCredit
-              accentColor="#d96b1f"
-              words={["<3", "love", "❤️", "care", "passion"]}
-              className="py-0 text-parchment/70 text-xs sm:text-sm font-medium"
-            />
+            <SkarCredit className="py-0 text-parchment/70 text-xs sm:text-sm font-medium" />
           </div>
 
           {/* Right: Balance spacer */}

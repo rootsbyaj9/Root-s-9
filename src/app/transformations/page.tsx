@@ -4,13 +4,13 @@ import { client } from '@/sanity/client';
 import { getTransformationsQuery } from '@/sanity/lib/queries';
 
 export const metadata: Metadata = {
-  title: "Transformations Gallery | Root's The Family Salon Hyderabad",
+  title: "Client Results Gallery | Root's The Family Salon Hyderabad",
   description:
-    "Browse real before & after transformations from Root's Salon — hair colour, balayage, HydraFacial, bridal makeovers, and fine-art tattoos in Hyderabad.",
+    "Browse real client results from Root's The Family Salon: hair colour, balayage, facials, bridal makeovers and fine-line tattoos in Hyderabad.",
   openGraph: {
-    title: "Transformations Gallery | Root's The Family Salon",
+    title: "Client Results Gallery | Root's The Family Salon",
     description:
-      "Real before & after results. Hair, skin, bridal, and tattoo transformations from Root's The Family Salon.",
+      "Real client results across hair, skin, bridal and tattoo services at Root's The Family Salon.",
     type: 'website',
   },
 };

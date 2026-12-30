@@ -129,7 +129,7 @@ export default function AboutFounder({
         {/* Image column */}
         <div
           ref={imageRef}
-          className="order-2 md:order-1 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl relative bg-warm-gray/20"
+          className="order-2 md:order-1 aspect-[3/4] rounded-lg overflow-hidden shadow-md relative bg-warm-gray/20"
         >
           {founderImageUrl ? (
             <>
@@ -137,10 +137,9 @@ export default function AboutFounder({
                 src={founderImageUrl}
                 alt={founderName}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-obsidian/10 mix-blend-overlay"></div>
             </>
           ) : (
             <div className="w-full h-full flex items-center justify-center text-warm-gray/40 font-sans text-sm tracking-widest uppercase">
@@ -167,10 +166,10 @@ export default function AboutFounder({
           </blockquote>
 
           <p className="font-sans text-warm-gray text-base leading-relaxed">
-            {founderBio1}
+            {founderBio1.replace(/\bRoots\b/g, "Root's").replace(/\s*—\s*/g, ", ")}
           </p>
           <p className="font-sans text-warm-gray text-base leading-relaxed">
-            {founderBio2}
+            {founderBio2.replace(/\bRoots\b/g, "Root's").replace(/\s*—\s*/g, ", ")}
           </p>
         </div>
       </div>

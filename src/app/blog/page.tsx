@@ -17,12 +17,12 @@ import { client } from '@/sanity/client';
 import { getPostsQuery } from '@/sanity/lib/queries';
 
 export const metadata: Metadata = {
-  title: "Hair & Beauty Tips | Root's Salon Hyderabad Blog",
+  title: "Hair & Beauty Tips | Root's The Family Salon Blog",
   description:
-    "Expert hair and beauty advice from the Root's team — balayage care, facial guides, bridal trends, tattoo aftercare, and more.",
+    "Hair and beauty advice from Root's The Family Salon in Hyderabad: balayage care, facial guides, bridal trends, tattoo aftercare and more.",
   openGraph: {
-    title: "Hair & Beauty Tips | Root's Salon Hyderabad Blog",
-    description: "Expert hair and beauty advice from the Root's team — balayage, facials, bridal trends, and more.",
+    title: "Hair & Beauty Tips | Root's The Family Salon Blog",
+    description: "Hair and beauty advice from Root's The Family Salon: balayage, facials, bridal trends and more.",
     type: 'website',
   },
 };

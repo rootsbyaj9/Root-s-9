@@ -58,7 +58,7 @@ export default function InstagramCTA({
         {/* Instagram icon — bg uses Instagram's official brand gradient.
              This is a PLATFORM color exception (same pattern as WhatsApp green in
              WhatsAppButton.tsx) — intentionally not mapped to brand tokens. */}
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f09433] via-[#e6683c] via-[#dc2743] via-[#cc2366] to-[#bc1888] mb-8 shadow-lg">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-br from-[#f09433] via-[#e6683c] via-[#dc2743] via-[#cc2366] to-[#bc1888] mb-8">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="white"
@@ -76,23 +76,21 @@ export default function InstagramCTA({
         </h2>
 
         <p className="font-sans text-warm-gray/80 text-base md:text-lg max-w-lg mx-auto leading-relaxed mb-8">
-          We post fresh transformations every week —
-          hair colours, bridal glam, skin treatments, and everything in between.
-          Follow us for your daily dose of inspiration.
+          We post fresh client results every week: hair colours, bridal glam, skin treatments and more. Follow us to see our latest work.
         </p>
 
         {/* Handle pill */}
-        <p className="font-sans text-[13px] uppercase tracking-[0.2em] text-parchment/50 mb-6">
+        <p className="font-sans text-[13px] uppercase tracking-[0.08em] text-parchment/60 mb-6">
           {handle}
         </p>
 
-        {/* bg gradient = Instagram brand colors — platform exception, not brand token */}
+        {/* Solid editorial Instagram CTA */}
         <a
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
           id="ig-visit-profile"
-          className="inline-flex items-center gap-3 bg-gradient-to-r from-[#f09433] via-[#e6683c] to-[#bc1888] text-white font-sans text-[12px] font-semibold uppercase tracking-[0.1em] px-8 py-4 rounded-full shadow-lg hover:opacity-90 hover:shadow-[0_8px_30px_rgba(232,104,60,0.4)] transition-all duration-300"
+          className="btn-primary inline-flex items-center gap-3"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

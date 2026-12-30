@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap-config";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +15,7 @@ interface AboutHeroProps {
 
 export default function AboutHero({
   eyebrow = "OUR STORY",
-  subtext = "Root's is the Hyderabad salon built for every member of your family — without ever compromising on quality.",
+  subtext = "Root's The Family Salon is built for every member of your family, without compromising on quality.",
   bgImageUrl,
 }: AboutHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -30,10 +29,6 @@ export default function AboutHero({
       // ── Intro Animation ──
       const introTl = gsap.timeline({ delay: 0.2 });
 
-      const headline = contentRef.current.querySelector("h1");
-      let split: SplitType | null = null;
-      if (headline) split = new SplitType(headline, { types: "words,chars" });
-
       const eyebrow = contentRef.current.querySelector(".eyebrow");
       if (eyebrow) {
         introTl.fromTo(
@@ -44,11 +39,12 @@ export default function AboutHero({
         );
       }
 
-      if (split?.words) {
+      const headline = contentRef.current.querySelector("h1");
+      if (headline) {
         introTl.fromTo(
-          split.words,
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: "power4.out" },
+          headline,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
           0.2
         );
       }
@@ -99,11 +95,11 @@ export default function AboutHero({
 
       <div ref={contentRef} className="relative z-10 container mx-auto px-6 md:px-16 max-w-7xl">
         <span className="eyebrow text-roots-orange/80 mb-3 block">{eyebrow}</span>
-        <h1 className="font-serif text-6xl md:text-8xl text-parchment leading-[0.95] max-w-3xl">
+        <h1 className="font-serif text-6xl md:text-8xl text-parchment leading-[0.98] tracking-normal max-w-3xl">
           Where Craft <em className="text-roots-orange">Meets</em> Care.
         </h1>
-        <p className="mt-6 font-sans text-parchment/70 text-base md:text-lg max-w-md leading-relaxed">
-          {subtext}
+        <p className="mt-6 font-sans text-parchment/75 text-base md:text-lg max-w-md leading-relaxed">
+          {subtext.trim().replace(/\bRoots\b/g, "Root's")}
         </p>
       </div>
     </section>

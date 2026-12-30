@@ -21,9 +21,8 @@ import type { SanityServiceCategory, SanityHomePageData } from "@/types/sanity";
 const SERVICES = [
   {
     id: "hair",
-    number: "01",
     title: "Hair",
-    tagline: "Where your signature look begins.",
+    tagline: "Cuts, colour, smoothening and spa treatments.",
     href: "/services?tab=womens",
     fallbackImage: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -34,9 +33,8 @@ const SERVICES = [
   },
   {
     id: "bridal",
-    number: "02",
     title: "Bridal",
-    tagline: "The spotlight, perfected.",
+    tagline: "HD makeup, draping and wedding hair.",
     href: "/services?tab=bridal",
     fallbackImage: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -47,9 +45,8 @@ const SERVICES = [
   },
   {
     id: "skin",
-    number: "03",
     title: "Skin",
-    tagline: "Radiance redefined.",
+    tagline: "Facials, D-tan, cleanups and waxing.",
     href: "/services?tab=womens",
     fallbackImage: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -60,9 +57,8 @@ const SERVICES = [
   },
   {
     id: "tattoo",
-    number: "04",
     title: "Tattoo",
-    tagline: "Art styled for your skin.",
+    tagline: "Fine-line, realism and custom designs.",
     href: "/services?tab=tattoo",
     fallbackImage: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -73,9 +69,8 @@ const SERVICES = [
   },
   {
     id: "nails",
-    number: "05",
     title: "Nails",
-    tagline: "Elegance at your fingertips.",
+    tagline: "Gel extensions, manicures and nail art.",
     href: "/services?tab=nails",
     fallbackImage: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -86,9 +81,8 @@ const SERVICES = [
   },
   {
     id: "piercing",
-    number: "06",
     title: "Piercing",
-    tagline: "Bold accents. Safely done.",
+    tagline: "Sterile ear and nose piercings.",
     href: "/services?tab=piercing",
     fallbackImage: "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -99,9 +93,8 @@ const SERVICES = [
   },
   {
     id: "hair-extensions",
-    number: "07",
     title: "Hair Extensions",
-    tagline: "Instant length. Seamless volume.",
+    tagline: "Human hair length and volume extensions.",
     href: "/services?tab=hair-extensions",
     fallbackImage: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -112,9 +105,8 @@ const SERVICES = [
   },
   {
     id: "hair-weaving",
-    number: "08",
     title: "Hair Weaving",
-    tagline: "Natural fullness. Undetectable finish.",
+    tagline: "Non-surgical hair patches and weaving.",
     href: "/services?tab=hair-weaving",
     fallbackImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
     placeholder: {
@@ -153,14 +145,14 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
 
       let cmsImageUrl: string | undefined;
       const DEFAULT_FOCALS: Record<string, string> = {
-        bridal: "center 18%",
-        hair: "center 28%",
-        skin: "center 32%",
+        bridal: "center top",
+        hair: "center top",
+        skin: "center top",
         tattoo: "center 38%",
-        nails: "center 50%",
-        piercing: "center 40%",
-        "hair-extensions": "center 30%",
-        "hair-weaving": "center 35%",
+        nails: "center top",
+        piercing: "center top",
+        "hair-extensions": "center top",
+        "hair-weaving": "center top",
       };
       let fallbackPosition = DEFAULT_FOCALS[base.id] || "center";
       let hotspot;
@@ -247,6 +239,12 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
   // Desktop accordion state
   const [activeId, setActiveId] = useState<string>(mergedServices[0].id);
 
+  const rawHeadline = (cmsImages?.servicesHeadline || "").trim();
+  const displayHeadline =
+    !rawHeadline || /^curated services$/i.test(rawHeadline) ? "Our Services" : rawHeadline;
+  const rawSub = (cmsImages?.servicesSubheadline || "").trim();
+  const displaySub = /tailored to your persona/i.test(rawSub) ? undefined : (rawSub || undefined);
+
   return (
     <section
       ref={sectionRef}
@@ -257,15 +255,13 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
     >
       <div className="container mx-auto px-6 md:px-16">
         <SectionHeader
-          eyebrow="Our Expertise"
-          heading={cmsImages?.servicesHeadline ? cmsImages.servicesHeadline.split(" ")[0] : "Curated"}
-          headingEmphasis={cmsImages?.servicesHeadline ? cmsImages.servicesHeadline.split(" ").slice(1).join(" ") : "Services"}
-          subheading={cmsImages?.servicesSubheadline}
+          heading={displayHeadline}
+          subheading={displaySub}
           className="mb-12 md:mb-16"
           action={
             <Link
               href="/services"
-              className="font-sans uppercase text-xs tracking-widest text-obsidian border-b border-obsidian pb-0.5 hover:text-roots-orange hover:border-roots-orange transition-colors duration-200"
+              className="font-sans uppercase text-xs tracking-[0.08em] text-obsidian border-b border-obsidian pb-0.5 hover:text-roots-orange hover:border-roots-orange transition-colors duration-200"
             >
               View All Services
             </Link>
@@ -278,7 +274,7 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
             <Link
               key={service.id}
               href={service.href}
-              className="service-panel relative overflow-hidden rounded-lg aspect-[3/4] group"
+              className="service-panel relative overflow-hidden rounded-lg aspect-[4/5] group"
             >
               {/* Image Layer */}
               <div className="absolute inset-0">
@@ -287,37 +283,28 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
                   alt={service.title}
                   fill
                   loading="lazy"
-                  sizes="(max-width: 1280px) 50vw, 33vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top"
                   style={{ objectPosition: service.objectPosition }}
                 />
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/25 to-transparent" />
               </div>
 
-                {/* Content: F-Pattern — name top-left, action at bottom */}
+              {/* Content: name top-left, tagline + View details at bottom */}
               <div className="absolute inset-0 p-3 sm:p-4 flex flex-col justify-between z-10">
-                {/* Top: Number + Name */}
-                <div>
-                  <span className="font-sans text-[10px] uppercase tracking-widest block"
-                    style={{ color: "rgba(255,253,249,0.45)" }}>
-                    {service.number}
-                  </span>
-                  <h3 className="font-serif text-lg sm:text-xl mt-1 leading-tight" style={{ color: "#fffdf9" }}>
-                    {service.title}
-                  </h3>
-                </div>
+                <h3 className="font-serif text-lg sm:text-xl leading-tight" style={{ color: "#fffdf9" }}>
+                  {service.title}
+                </h3>
 
-                {/* Bottom: DISCOVER link */}
-                <div className="flex items-end justify-between">
-                  <p className="font-sans text-[10px] sm:text-[11px] leading-snug max-w-[65%]"
-                    style={{ color: "rgba(255,253,249,0.65)" }}>
+                <div className="flex flex-col gap-1.5">
+                  <p className="font-sans text-[11px] leading-snug"
+                    style={{ color: "rgba(255,253,249,0.78)" }}>
                     {service.tagline}
                   </p>
-                  <span className="font-sans text-[10px] uppercase tracking-widest flex items-center gap-1.5 transition-transform group-hover:translate-x-0.5"
+                  <span className="font-sans text-[10px] uppercase tracking-[0.08em] font-medium"
                     style={{ color: "#f0a46c" }}>
-                    Discover
-                    <span className="text-sm">→</span>
+                    View details
                   </span>
                 </div>
               </div>
@@ -335,7 +322,7 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
                 key={service.id}
                 onMouseEnter={() => setActiveId(service.id)}
                 onClick={() => setActiveId(service.id)}
-                className="service-panel relative overflow-hidden bg-parchment rounded-sm cursor-pointer"
+                className="service-panel relative overflow-hidden bg-parchment rounded-lg cursor-pointer"
                 style={{
                   minWidth: "2.5rem",
                   flex: isActive ? 5 : 1,
@@ -351,7 +338,7 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
                     alt={service.title}
                     loading="lazy"
                     decoding="async"
-                    className="accordion-img absolute inset-0 w-full h-full object-cover pointer-events-none"
+                    className="accordion-img absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
                     style={{ objectPosition: service.objectPosition }}
                   />
                   
@@ -367,31 +354,18 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent pointer-events-none" />
                 </div>
 
-                {/* Content Layer — F-Pattern */}
+                {/* Content Layer */}
                 <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between z-10 pointer-events-none">
 
-                  {/* Top: Number + Name */}
-                  <div>
-                    <span
-                      className="font-sans text-[10px] uppercase tracking-widest block mb-1"
-                      style={{
-                        color: "rgba(255,253,249,0.50)",
-                        opacity: isActive ? 1 : 0,
-                        transform: isActive ? "translateY(0)" : "translateY(6px)",
-                        transition: "opacity 0.22s ease-out, transform 0.22s ease-out",
-                      }}
-                    >
-                      {service.number}
-                    </span>
-                    <h3
-                      className="font-serif text-2xl md:text-3xl whitespace-nowrap"
-                      style={{ color: "#fffdf9" }}
-                    >
-                      {service.title}
-                    </h3>
-                  </div>
+                  {/* Top: Name */}
+                  <h3
+                    className="font-serif text-2xl md:text-3xl whitespace-nowrap"
+                    style={{ color: "#fffdf9" }}
+                  >
+                    {service.title}
+                  </h3>
 
-                  {/* Bottom: Tagline + DISCOVER link — revealed when active */}
+                  {/* Bottom: Tagline + View details link — revealed when active */}
                   <div
                     style={{
                       display: "flex",
@@ -403,16 +377,16 @@ export default function ServicesGrid({ cmsServices = [], cmsImages = {} }: Servi
                       pointerEvents: isActive ? "auto" : "none",
                     }}
                   >
-                    <p className="font-sans text-[12px] max-w-[60%] leading-snug"
-                      style={{ color: "rgba(255,253,249,0.70)" }}>
+                    <p className="font-sans text-[13px] max-w-[65%] leading-snug"
+                      style={{ color: "rgba(255,253,249,0.82)" }}>
                       {service.tagline}
                     </p>
                     <Link
                       href={service.href}
-                      className="font-sans uppercase text-[10px] tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
+                      className="font-sans uppercase text-[11px] font-medium tracking-[0.08em] hover:underline whitespace-nowrap"
                       style={{ color: "#f0a46c" }}
                     >
-                      Discover <span className="text-base">→</span>
+                      View details
                     </Link>
                   </div>
 

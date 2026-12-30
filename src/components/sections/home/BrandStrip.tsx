@@ -55,10 +55,9 @@ function LogoSlot({ partner }: { partner: Partner }) {
     />
   ) : (
     /* Placeholder — exactly 160×60, shows slot number + expected spec */
-    <div className="w-full h-full flex flex-col items-center justify-center gap-1 rounded border border-dashed border-obsidian/15 bg-obsidian/[0.03] select-none">
-      <span className="font-sans text-[8px] uppercase tracking-[0.18em] text-obsidian/25 font-semibold leading-none text-center px-2">
+    <div className="w-full h-full flex flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-obsidian/15 bg-obsidian/[0.03] select-none">
+      <span className="font-sans text-[8px] uppercase tracking-[0.08em] text-obsidian/35 font-semibold leading-none text-center px-2">
         Partner Logo
-
       </span>
       <span className="font-sans text-[7px] text-obsidian/20 leading-none">
         160 × 60 px · PNG / SVG
@@ -88,7 +87,11 @@ function LogoSlot({ partner }: { partner: Partner }) {
 }
 
 export default function BrandStrip({ partners }: BrandStripProps) {
-  const items = partners && partners.length > 0 ? partners : PLACEHOLDER_SLOTS;
+  const rawItems = partners && partners.length > 0 ? partners : PLACEHOLDER_SLOTS;
+  const items = rawItems.map((p) => ({
+    ...p,
+    name: p.name.replace(/^l.?oreal\s+paris$/i, "L'Oréal Paris"),
+  }));
 
   // Ponytail: ensure enough items to fill ultrawide monitors before doubling.
   let baseItems = [...items];
@@ -105,10 +108,8 @@ export default function BrandStrip({ partners }: BrandStripProps) {
       aria-label="Our partner brands"
     >
       <div className="container mx-auto px-6 md:px-16 mb-10 text-center">
-        <span className="eyebrow block mb-3">Our Trusted Partners</span>
         <h2 className="font-serif text-3xl md:text-4xl text-obsidian leading-[1.1]">
-          Brands That Trust{' '}
-          <em className="font-normal italic text-roots-orange">Root's</em>
+          Products We Use
         </h2>
       </div>
 

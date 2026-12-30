@@ -8,26 +8,33 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const VALUE_TITLE_MAP: Record<string, string> = {
+  "uncompromising craftsmanship": "Skilled Stylists",
+  "clinical hygiene & safety": "Clean & Hygienic",
+  "continuous innovation": "Modern Techniques",
+  "warm family hospitality": "Family Friendly",
+};
+
 const DEFAULT_VALUES = [
   {
     number: "01",
-    title: "Craft First",
-    body: "Every cut, colour, and treatment is executed with precision — never rushed, never guessed. Continuing education is non-negotiable.",
+    title: "Skilled Stylists",
+    body: "Every cut, colour, and treatment is executed with precision, never rushed and never guessed.",
   },
   {
     number: "02",
-    title: "Family Warmth",
-    body: "We don\u2019t just remember your name — we remember your last cut, your favourite coffee, your kid\u2019s first haircut. Every visit feels like your tenth, from the very first.",
+    title: "Family Friendly",
+    body: "We remember your name, your last cut, and your kid's first haircut. Every visit feels comfortable and welcoming.",
   },
   {
     number: "03",
-    title: "Transparent Growth",
-    body: "Fair pricing. Clear consultations. No upselling. We grow when you come back because you trust us — not because of a script.",
+    title: "Honest Advice",
+    body: "Fair pricing, clear consultations, and no pushy upselling.",
   },
   {
     number: "04",
-    title: "Hygiene & Safety",
-    body: "Sterilized tools. Fresh towels. Single-use kits. We follow salon-grade hygiene protocols so you never have to think about safety — just sit back and enjoy.",
+    title: "Clean & Hygienic",
+    body: "Sterilized tools, fresh towels, and single-use kits for every client.",
   },
 ];
 
@@ -37,10 +44,13 @@ interface AboutValuesProps {
 }
 
 export default function AboutValues({
-  heading = "Our four principles.",
+  heading = "What Matters to Us",
   values: rawValues,
 }: AboutValuesProps) {
-  const values = rawValues ?? DEFAULT_VALUES;
+  const values = (rawValues ?? DEFAULT_VALUES).map((v) => ({
+    ...v,
+    title: VALUE_TITLE_MAP[v.title.trim().toLowerCase()] || v.title,
+  }));
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -73,13 +83,12 @@ export default function AboutValues({
     <section ref={sectionRef} className="bg-linen py-24">
       <div className="container mx-auto px-6 md:px-16 max-w-7xl">
         <SectionHeader
-          eyebrow="WHAT WE STAND FOR"
           heading={heading}
           align="center"
         />
         <div 
           ref={gridRef}
-          className="mt-16 grid md:grid-cols-2 gap-px bg-obsidian/[0.08] rounded-2xl overflow-hidden"
+          className="mt-16 grid md:grid-cols-2 gap-px bg-obsidian/[0.08] rounded-lg overflow-hidden"
         >
           {values.map((v: { number: string; title: string; body: string }) => (
             <div

@@ -21,8 +21,13 @@ export default function CTASection({
   subtext,
   ctaLabel,
 }: CTASectionProps) {
-  const resolvedHeading  = heading  || "Your Best Look Starts Here.";
-  const resolvedSubtext  = subtext  || "Walk in with an idea, walk out with confidence. Our stylists are ready when you are.";
+  const rawHeading = (heading || "").trim();
+  const resolvedHeading =
+    !rawHeading || /^ready to transform your look\??$/i.test(rawHeading)
+      ? "Ready for Your Next Visit?"
+      : rawHeading;
+  const resolvedSubtext =
+    subtext || "Walk in with an idea, walk out feeling your best. Our stylists are ready when you are.";
   const resolvedCtaLabel = ctaLabel || "Book Appointment";
 
   return (

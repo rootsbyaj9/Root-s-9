@@ -43,11 +43,6 @@ export default function ServicesHero() {
   return (
     <section ref={container} className="bg-parchment pt-[160px] pb-16 border-b border-obsidian/10">
       <div className="container mx-auto px-8 md:px-16 max-w-[1400px]">
-        {/* Eyebrow */}
-        <span className="font-sans text-[11px] uppercase tracking-[0.15em] text-roots-orange block mb-4">
-          MENU
-        </span>
-
         {/* H1 */}
         <div className="overflow-hidden pb-4 -mb-4">
           <h1 ref={headlineRef} className="font-serif text-5xl md:text-[72px] leading-tight text-obsidian">
@@ -57,8 +52,7 @@ export default function ServicesHero() {
 
         {/* Subtitle */}
         <p className="font-sans text-[18px] text-obsidian/60 max-w-[560px] mt-4 leading-relaxed">
-          Curated treatments, expert artistry, and real results — from a quick
-          blowdry to a full bridal transformation.
+          Hair, skin, bridal, tattoo and grooming services across our three Hyderabad branches.
         </p>
       </div>
     </section>

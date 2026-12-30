@@ -42,9 +42,9 @@ export default function FilterBar({ active, onSelect }: FilterBarProps) {
                 id={`filter-${cat.id}`}
                 onClick={() => onSelect(cat.id)}
                 className={[
-                  'flex-shrink-0 px-5 py-2 rounded-full font-sans text-[11px] font-semibold uppercase tracking-[0.1em] transition-all duration-150 cursor-pointer',
+                  'flex-shrink-0 px-5 py-2 rounded-sm font-sans text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors duration-150 cursor-pointer',
                   isActive
-                    ? 'bg-roots-orange text-parchment shadow-[0_4px_12px_rgba(232,119,34,0.3)]'
+                    ? 'bg-roots-orange text-parchment'
                     : 'bg-linen text-warm-gray hover:bg-obsidian/8 hover:text-obsidian',
                 ].join(' ')}
                 aria-pressed={isActive}

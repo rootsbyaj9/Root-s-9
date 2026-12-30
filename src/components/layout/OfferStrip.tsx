@@ -57,9 +57,9 @@ export default function OfferStrip({ onDismiss, settings }: OfferStripProps) {
       <button
         onClick={onDismiss}
         aria-label="Dismiss promotion"
-        className="absolute right-0 top-0 bottom-0 px-4 bg-gradient-to-l from-roots-orange via-roots-orange to-transparent text-parchment/70 hover:text-parchment transition-colors text-xl leading-none flex items-center justify-center pointer-events-auto z-10"
+        className="absolute right-0 top-0 bottom-0 px-4 bg-roots-orange text-parchment/80 hover:text-parchment transition-colors text-xl leading-none flex items-center justify-center pointer-events-auto z-10"
       >
-        <span className="bg-roots-orange pl-2 drop-shadow-md">×</span>
+        <span className="pl-1">×</span>
       </button>
     </div>
   );

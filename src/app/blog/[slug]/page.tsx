@@ -38,7 +38,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${sanityPost.title} | Root's Salon Blog`,
+    title: `${sanityPost.title} | Root's The Family Salon Blog`,
     description: sanityPost.excerpt || `${sanityPost.title} blog post`,
   };
 }

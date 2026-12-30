@@ -49,19 +49,29 @@ function Avatar({ name, avatar, initial }: { name: string; avatar?: string; init
   );
 }
 
+function toTitleCase(name: string) {
+  return (name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
 export default function ReviewsPreview({ reviews = [] }: { reviews?: any[] }) {
-  const mappedReviews = (reviews || []).map((r: any) => ({
-    initial: r.name ? r.name.charAt(0) : "A",
-    name: r.name,
-    quote: r.reviewText || r.review,
-    rating: r.rating ?? 5,
-    avatar: r.avatar,
-    service: r.service || "Salon Experience",
-    branch: r.branch || "Hyderabad"
-  }));
+  const mappedReviews = (reviews || []).map((r: any) => {
+    const name = toTitleCase(r.name || "Guest");
+    return {
+      initial: name.charAt(0) || "A",
+      name,
+      quote: r.reviewText || r.review,
+      rating: r.rating ?? 5,
+      avatar: r.avatar,
+      service: r.service || "Salon Visit",
+      branch: r.branch || "Hyderabad",
+    };
+  });
 
   // Deduplicate by name
-  let uniqueReviews: any[] = [];
+  const uniqueReviews: any[] = [];
   const seenNames = new Set();
   for (const r of mappedReviews) {
     if (!seenNames.has(r.name)) {
@@ -77,43 +87,39 @@ export default function ReviewsPreview({ reviews = [] }: { reviews?: any[] }) {
     return 0;
   });
 
-  // Duplicate for seamless loop
-  const SWIPER_REVIEWS = [...uniqueReviews, ...uniqueReviews];
+  const featuredReviews = uniqueReviews.slice(0, 9);
+  const trackReviews = [...featuredReviews, ...featuredReviews];
 
   return (
     <section className="bg-linen py-20 md:py-32 px-0 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 xl:px-24">
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
         <SectionHeader
-          eyebrow="CLIENT LOVE"
-          heading="What our"
-          headingEmphasis="guests say"
+          heading="What our guests say"
           align="center"
         />
       </div>
 
-      {/* Infinite Autoscroll Marquee — CSS animation with hover-pause */}
-      <div className="mt-16 pb-12 px-0 overflow-hidden relative">
-        {/* Left fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-24 z-10 bg-gradient-to-r from-linen to-transparent pointer-events-none" />
-        {/* Right fade */}
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-24 z-10 bg-gradient-to-l from-linen to-transparent pointer-events-none" />
+      {/* Horizontal scrolling marquee — capped to 9 unique reviews (hover pauses) */}
+      <div className="mt-14 pb-8 px-0 overflow-hidden relative">
+        <div className="absolute left-0 top-0 bottom-0 w-12 md:w-20 z-10 bg-gradient-to-r from-linen to-transparent pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-12 md:w-20 z-10 bg-gradient-to-l from-linen to-transparent pointer-events-none" />
 
-        <div 
+        <div
           className="flex w-max"
-          style={{ animation: `marquee-horizontal ${Math.max(uniqueReviews.length * 8, 30)}s linear infinite` }}
-          onMouseEnter={(e) => { e.currentTarget.style.animationPlayState = 'paused'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.animationPlayState = 'running'; }}
+          style={{ animation: `marquee-horizontal ${Math.max(featuredReviews.length * 7, 36)}s linear infinite` }}
+          onMouseEnter={(e) => { e.currentTarget.style.animationPlayState = "paused"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.animationPlayState = "running"; }}
         >
-          {SWIPER_REVIEWS.map((review, i) => (
-            <div key={i} className="w-[75vw] md:w-[38vw] lg:w-[30vw] max-w-[420px] shrink-0 px-3">
-              <div className="h-full bg-parchment rounded-2xl p-5 md:p-7 flex flex-col border border-obsidian/[0.06] hover:shadow-xl transition-shadow duration-300 w-full">
+          {trackReviews.map((review, i) => (
+            <div key={`${review.name}-${i}`} className="w-[82vw] sm:w-[46vw] md:w-[38vw] lg:w-[30vw] max-w-[420px] shrink-0 px-3">
+              <div className="h-full bg-parchment rounded-lg p-6 flex flex-col border border-obsidian/[0.08] w-full">
                 {/* Stars */}
                 <div className="mb-4">
                   <StarRating count={review.rating} />
                 </div>
-                
+
                 {/* Quote */}
-                <p className="font-serif text-base text-obsidian leading-relaxed mb-5 flex-1 line-clamp-5">
+                <p className="font-sans text-sm md:text-[15px] text-obsidian/85 leading-relaxed mb-5 flex-1 line-clamp-5">
                   &ldquo;{review.quote}&rdquo;
                 </p>
 
@@ -122,8 +128,8 @@ export default function ReviewsPreview({ reviews = [] }: { reviews?: any[] }) {
                   <div className="flex items-center gap-3">
                     <Avatar name={review.name} avatar={review.avatar} initial={review.initial} />
                     <div>
-                      <p className="font-sans text-sm font-semibold text-obsidian uppercase tracking-wide">{review.name}</p>
-                      <p className="font-sans text-xs text-warm-gray">{review.branch} Location</p>
+                      <p className="font-sans text-sm font-semibold text-obsidian">{review.name}</p>
+                      <p className="font-sans text-xs text-warm-gray">{review.branch}</p>
                     </div>
                   </div>
                 </div>
@@ -136,12 +142,9 @@ export default function ReviewsPreview({ reviews = [] }: { reviews?: any[] }) {
       <div className="mt-8 text-center px-6">
         <Link
           href="/reviews"
-          className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide uppercase text-obsidian hover:text-roots-orange transition-colors duration-200 group"
+          className="btn-outline"
         >
-          Read all testimonials
-          <span className="transform transition-transform duration-200 group-hover:translate-x-1">
-            →
-          </span>
+          Read All Reviews
         </Link>
       </div>
     </section>

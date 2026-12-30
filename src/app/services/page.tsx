@@ -7,13 +7,13 @@ import { client } from "@/sanity/client";
 import { getServiceCategoriesQuery } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Hair, Skin & Bridal Services in Hyderabad | Root's Salon",
+  title: "Hair, Skin & Bridal Services in Hyderabad | Root's The Family Salon",
   description:
-    "Explore Root's complete service menu — expert hair, skin, bridal, tattoo, and grooming services for women and men at 2 branches in Hyderabad.",
+    "Explore the service menu at Root's The Family Salon. Hair, skin, bridal, tattoo and grooming services for women and men at three branches in Hyderabad.",
   openGraph: {
-    title: "Hair, Skin & Bridal Services in Hyderabad | Root's Salon",
+    title: "Hair, Skin & Bridal Services in Hyderabad | Root's The Family Salon",
     description:
-      "Expert hair, skin, bridal, tattoo, and grooming services for the whole family. Two branches in Hyderabad.",
+      "Hair, skin, bridal, tattoo and grooming services for the whole family across three Hyderabad branches.",
     type: "website",
   },
   alternates: {
@@ -36,10 +36,7 @@ export default async function ServicesPage() {
 
       {/* Mobile & Tablet compact header — gives context without burying the menu */}
       <div className="lg:hidden bg-parchment pt-[100px] pb-6 px-6 border-b border-obsidian/10">
-        <span className="font-sans text-[11px] uppercase tracking-[0.15em] text-roots-orange block mb-2">
-          MENU
-        </span>
-        <p className="font-sans font-bold uppercase tracking-widest text-4xl text-obsidian" role="heading" aria-level={2}>
+        <p className="font-serif text-4xl text-obsidian" role="heading" aria-level={2}>
           Our Services<span className="italic">.</span>
         </p>
       </div>

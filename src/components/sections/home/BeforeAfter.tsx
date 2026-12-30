@@ -92,6 +92,17 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
     setPosition(50); // Reset position when switching
   };
 
+  const rawHeadline = (homePageData?.transformationsHeadline || "").trim();
+  const displayHeadline =
+    !rawHeadline || /^visible transformations$/i.test(rawHeadline)
+      ? "Real Client Results"
+      : rawHeadline;
+  const rawSub = (homePageData?.transformationsSubheadline || "").trim();
+  const displaySub =
+    !rawSub || /drag the slider to reveal/i.test(rawSub)
+      ? "Drag to compare real client results."
+      : rawSub;
+
   return (
     <section
       ref={sectionRef}
@@ -101,10 +112,8 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
       {/* Section header — centered */}
       <div className="container mx-auto px-6 md:px-16 mb-10">
         <SectionHeader
-          eyebrow="The Root's Difference"
-          heading={homePageData?.transformationsHeadline ? homePageData.transformationsHeadline.split(" ")[0] : "Real"}
-          headingEmphasis={homePageData?.transformationsHeadline ? homePageData.transformationsHeadline.split(" ").slice(1).join(" ") : "Results"}
-          subheading={homePageData?.transformationsSubheadline || "Drag to compare — see what our stylists can do."}
+          heading={displayHeadline}
+          subheading={displaySub}
           align="center"
         />
       </div>
@@ -113,7 +122,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
       <div className="flex justify-center gap-4 mb-10 px-4">
         <button
           onClick={() => handleTabSwitch("hair")}
-          className={`px-6 py-2 rounded-full uppercase tracking-widest text-[11px] font-semibold transition-colors duration-200 ${
+          className={`px-6 py-2 rounded-sm uppercase tracking-[0.08em] text-[11px] font-semibold transition-colors duration-200 ${
             activeTab === "hair"
               ? "bg-obsidian text-parchment"
               : "border border-obsidian/20 text-obsidian hover:border-obsidian"
@@ -123,7 +132,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
         </button>
         <button
           onClick={() => handleTabSwitch("skin")}
-          className={`px-6 py-2 rounded-full uppercase tracking-widest text-[11px] font-semibold transition-colors duration-200 ${
+          className={`px-6 py-2 rounded-sm uppercase tracking-[0.08em] text-[11px] font-semibold transition-colors duration-200 ${
             activeTab === "skin"
               ? "bg-obsidian text-parchment"
               : "border border-obsidian/20 text-obsidian hover:border-obsidian"
@@ -139,7 +148,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
         className="w-full max-w-[1600px] mx-auto px-4 md:px-8 opacity-0"
       >
         <div
-          className="relative w-full overflow-hidden select-none touch-none rounded-sm"
+          className="relative w-full overflow-hidden select-none touch-none rounded-lg"
           style={{ height: "68vh", minHeight: "360px", maxHeight: "720px" }}
           onMouseDown={handlePointerDown}
           onMouseMove={handlePointerMove}
@@ -175,7 +184,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
               />
             )}
             <div className="absolute top-4 right-4 md:top-6 md:right-6">
-              <span className="bg-roots-orange text-parchment font-sans leading-none rounded-none text-[10px] uppercase tracking-widest px-3 py-1.5 flex items-center justify-center">
+              <span className="bg-roots-orange text-parchment font-sans leading-none rounded-sm text-[10px] uppercase tracking-[0.08em] font-semibold px-3 py-1.5 flex items-center justify-center">
                 After
               </span>
             </div>
@@ -210,7 +219,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
               )}
             </div>
             <div className="absolute top-4 left-4 md:top-6 md:left-6">
-              <span className="bg-obsidian text-parchment font-sans leading-none rounded-none text-[10px] uppercase tracking-widest px-3 py-1.5 flex items-center justify-center">
+              <span className="bg-obsidian text-parchment font-sans leading-none rounded-sm text-[10px] uppercase tracking-[0.08em] font-semibold px-3 py-1.5 flex items-center justify-center">
                 Before
               </span>
             </div>
@@ -224,7 +233,7 @@ export default function BeforeAfter({ homePageData = {} as SanityHomePageData }:
 
           {/* ── Drag handle ──────────────────────────────────────────── */}
           <div
-            className="absolute top-1/2 z-20 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-roots-orange flex items-center justify-center text-parchment shadow-[0_0_20px_rgba(232,119,34,0.4)] cursor-ew-resize hover:scale-110 transition-transform duration-150"
+            className="absolute top-1/2 z-20 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-roots-orange flex items-center justify-center text-parchment shadow-md border border-parchment/70 cursor-ew-resize hover:scale-105 transition-transform duration-150"
             style={{ left: `${position}%` }}
             aria-hidden="true"
           >

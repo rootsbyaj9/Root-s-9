@@ -20,8 +20,8 @@
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  /** Eyebrow text shown in orange small-caps above the heading */
-  eyebrow: string;
+  /** Optional eyebrow text shown above the heading */
+  eyebrow?: string;
   /** Main heading — bold Playfair */
   heading: string;
   /** Optional emphasis appended to heading on the same line */
@@ -63,7 +63,7 @@ export default function SectionHeader({
       {/* Left / center block */}
       <div className={cn(isCentered && "flex flex-col items-center")}>
         {/* Eyebrow */}
-        <span className="eyebrow">{eyebrow}</span>
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
 
         {/* Heading */}
         <Tag

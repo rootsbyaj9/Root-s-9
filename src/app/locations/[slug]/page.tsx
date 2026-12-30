@@ -292,12 +292,12 @@ export default async function BranchLocationPage({ params }: PageProps) {
 
           {/* Badges */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="eyebrow bg-roots-orange/10 text-roots-orange px-3.5 py-1.5 rounded-full font-semibold">
-              {branch.isSignature ? 'Flagship Branch' : branch.isNew ? 'New Location' : 'Premium Salon'}
+            <span className="eyebrow bg-roots-orange/10 text-roots-orange px-3 py-1 rounded-sm font-semibold mb-0">
+              {branch.isSignature ? 'Flagship Branch' : branch.isNew ? 'New Location' : 'Family Salon'}
             </span>
             <span className="text-xs font-sans text-warm-gray flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Open Daily 10 AM – 9 PM
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Open Daily 10 AM to 9 PM
             </span>
           </div>
 
@@ -336,7 +336,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
 
             <a
               href={`tel:${branch.phone}`}
-              className="bg-obsidian/5 hover:bg-obsidian/10 text-obsidian font-sans text-xs sm:text-sm px-5 py-3 rounded-full flex items-center gap-2 transition-colors"
+              className="bg-obsidian/5 hover:bg-obsidian/10 text-obsidian font-sans text-xs sm:text-sm px-5 py-3 rounded-sm flex items-center gap-2 transition-colors"
             >
               <svg className="w-4 h-4 text-warm-gray" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -348,7 +348,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
               href={`https://wa.me/${branch.whatsappNumber}?text=Hi%20Root%27s%20${branch.shortName}%20team%2C%20I%20would%20like%20to%20inquire%20about%20a%20service`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600/10 hover:bg-emerald-600/15 text-emerald-700 font-sans text-xs sm:text-sm px-5 py-3 rounded-full flex items-center gap-2 transition-colors"
+              className="bg-emerald-600/10 hover:bg-emerald-600/15 text-emerald-700 font-sans text-xs sm:text-sm px-5 py-3 rounded-sm flex items-center gap-2 transition-colors"
             >
               <span>💬</span> WhatsApp
             </a>
@@ -362,7 +362,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             {/* Info Side */}
             <div className="md:col-span-5 space-y-6">
-              <div className="bg-parchment p-6 rounded-2xl border border-obsidian/[0.06] shadow-sm">
+              <div className="bg-parchment p-6 rounded-lg border border-obsidian/[0.08]">
                 <h2 className="font-serif text-xl text-obsidian mb-4">Branch Details</h2>
                 <div className="space-y-4 text-sm font-sans">
                   <div>
@@ -401,14 +401,14 @@ export default async function BranchLocationPage({ params }: PageProps) {
               </div>
 
               {/* Local Areas Served */}
-              <div className="bg-parchment p-6 rounded-2xl border border-obsidian/[0.06] shadow-sm">
+              <div className="bg-parchment p-6 rounded-lg border border-obsidian/[0.08]">
                 <h3 className="font-serif text-lg text-obsidian mb-2">Nearby Localities We Serve</h3>
                 <p className="text-xs text-warm-gray mb-3">Conveniently accessible from:</p>
                 <div className="flex flex-wrap gap-2">
                   {servedAreas.map((area) => (
                     <span
                       key={area}
-                      className="bg-linen text-obsidian text-xs px-3 py-1 rounded-full border border-obsidian/[0.06]"
+                      className="bg-linen text-obsidian text-xs px-3 py-1 rounded-sm border border-obsidian/[0.06]"
                     >
                       {area}
                     </span>
@@ -418,7 +418,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
             </div>
 
             {/* Map Embed Side */}
-            <div className="md:col-span-7 bg-parchment rounded-2xl overflow-hidden border border-obsidian/[0.06] shadow-sm min-h-[420px] flex flex-col">
+            <div className="md:col-span-7 bg-parchment rounded-lg overflow-hidden border border-obsidian/[0.08] min-h-[420px] flex flex-col">
               <div className="p-4 border-b border-obsidian/[0.06] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-base">🗺️</span>
@@ -515,7 +515,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
               {branchReviews.slice(0, 4).map((rev) => (
                 <div
                   key={rev._id}
-                  className="bg-parchment p-6 rounded-2xl border border-obsidian/[0.06] shadow-sm flex flex-col justify-between"
+                  className="bg-parchment p-6 rounded-lg border border-obsidian/[0.08] flex flex-col justify-between"
                 >
                   <div className="mb-4">
                     <div className="flex items-center gap-1 text-amber-500 mb-2 text-sm">
@@ -553,7 +553,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
             {branchFaqs.map((faq, idx) => (
               <details
                 key={idx}
-                className="group bg-parchment rounded-xl p-5 border border-obsidian/[0.06] [&_summary::-webkit-details-marker]:hidden cursor-pointer"
+                className="group bg-parchment rounded-lg p-5 border border-obsidian/[0.08] [&_summary::-webkit-details-marker]:hidden cursor-pointer"
               >
                 <summary className="flex items-center justify-between font-sans text-sm md:text-base font-medium text-obsidian select-none">
                   <span>{faq.q}</span>
@@ -579,7 +579,7 @@ export default async function BranchLocationPage({ params }: PageProps) {
               <Link
                 key={other.slug}
                 href={`/locations/${other.slug}`}
-                className="bg-linen p-4 rounded-xl border border-obsidian/[0.06] hover:border-roots-orange/40 transition-colors flex items-center justify-between"
+                className="bg-linen p-4 rounded-lg border border-obsidian/[0.08] hover:border-roots-orange/40 transition-colors flex items-center justify-between"
               >
                 <div>
                   <h3 className="font-serif text-base text-obsidian">{other.name}</h3>

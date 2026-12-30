@@ -204,8 +204,8 @@ export default function Navbar({ settings }: { settings: any }) {
         "w-full px-4 sm:px-6 relative z-50 flex items-center justify-between gap-4 pointer-events-none transition-all duration-300",
         !isTop 
           ? (isLight 
-              ? "py-2 bg-parchment/95 backdrop-blur-md shadow-sm border-b border-obsidian/[0.08]" 
-              : "py-2 bg-obsidian/95 backdrop-blur-md shadow-sm border-b border-white/[0.08]")
+              ? "py-2 bg-parchment shadow-sm border-b border-obsidian/[0.08]" 
+              : "py-2 bg-obsidian shadow-sm border-b border-white/[0.08]")
           : "py-0 bg-transparent border-b border-transparent"
       )}>
 
@@ -220,11 +220,11 @@ export default function Navbar({ settings }: { settings: any }) {
           {/* Logo on dark bg — white+orange text */}
           <img
             src="/logo-nobg2.svg"
-            alt="Root's Family Salon"
+            alt="Root's The Family Salon"
             width="480"
             height="135"
             className={cn(
-              "h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)] transition-all duration-300 group-hover:opacity-85",
+              "h-auto object-contain transition-all duration-300 group-hover:opacity-85",
               !isTop ? "w-44 sm:w-52 lg:w-56 xl:w-64" : "w-48 sm:w-52 lg:w-60 xl:w-72",
               isLight ? "opacity-0 absolute" : "opacity-100 relative"
             )}
@@ -232,11 +232,11 @@ export default function Navbar({ settings }: { settings: any }) {
           {/* Logo on light bg — dark+orange text */}
           <img
             src="/logo-nobg1.svg"
-            alt="Root's Family Salon"
+            alt="Root's The Family Salon"
             width="480"
             height="135"
             className={cn(
-              "h-auto object-contain drop-shadow-[0_1px_6px_rgba(0,0,0,0.25)] transition-all duration-300 group-hover:opacity-85",
+              "h-auto object-contain transition-all duration-300 group-hover:opacity-85",
               !isTop ? "w-44 sm:w-52 lg:w-56 xl:w-64" : "w-48 sm:w-52 lg:w-60 xl:w-72",
               isLight ? "opacity-100 relative" : "opacity-0 absolute"
             )}
@@ -270,7 +270,7 @@ export default function Navbar({ settings }: { settings: any }) {
                     <Link
                       href={link.href}
                       className={cn(
-                        "font-serif text-[13.5px] xl:text-[15px] capitalize font-medium transition-colors duration-200 relative flex items-center justify-center gap-1",
+                        "font-sans text-[13px] xl:text-[14px] capitalize font-medium transition-colors duration-200 relative flex items-center justify-center gap-1",
                         (isActive || desktopServicesOpen)
                           ? "text-roots-orange"
                           : "text-obsidian hover:text-roots-orange"
@@ -301,7 +301,7 @@ export default function Navbar({ settings }: { settings: any }) {
                           <li key={j} className="w-full">
                             <Link 
                               href={sub.href} 
-                              className="font-serif text-[14px] capitalize font-medium text-obsidian hover:text-roots-orange transition-colors duration-150 py-2.5 px-4 block w-full text-left"
+                              className="font-sans text-[13px] capitalize font-medium text-obsidian hover:text-roots-orange transition-colors duration-150 py-2.5 px-4 block w-full text-left"
                             >
                               {sub.label}
                             </Link>
@@ -319,7 +319,7 @@ export default function Navbar({ settings }: { settings: any }) {
                   href={link.href}
                   onClick={() => handleNavClick(link.href)}
                   className={cn(
-                    "font-serif text-[13.5px] xl:text-[15px] capitalize font-medium transition-colors duration-200 relative group",
+                    "font-sans text-[13px] xl:text-[14px] capitalize font-medium transition-colors duration-200 relative group",
                     isActive
                       ? "text-roots-orange"
                       : "text-obsidian hover:text-roots-orange"
@@ -336,22 +336,12 @@ export default function Navbar({ settings }: { settings: any }) {
               );
             })}
 
-            {/* Separator */}
-            <span
-              className={cn(
-                "transition-colors duration-300 select-none",
-                isLight ? "text-obsidian/20" : "text-parchment/25"
-              )}
-            >
-              |
-            </span>
-
             {SECONDARY_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "font-serif text-[13.5px] xl:text-[15px] capitalize font-medium transition-colors duration-200 relative group",
+                  "font-sans text-[13px] xl:text-[14px] capitalize font-medium transition-colors duration-200 relative group",
                   pathname === link.href
                     ? "text-roots-orange"
                     : "text-obsidian hover:text-roots-orange"
@@ -427,7 +417,7 @@ export default function Navbar({ settings }: { settings: any }) {
               if (link.label === "Services") {
                 return (
                   <div key="services" className="mobile-nav-link flex flex-col items-center w-full">
-                    <div className="font-serif text-3xl text-obsidian mb-3">
+                    <div className="font-sans text-2xl font-medium text-obsidian mb-3">
                       {link.label}
                     </div>
                     <div className="flex flex-col items-center gap-2">
@@ -436,7 +426,7 @@ export default function Navbar({ settings }: { settings: any }) {
                           key={j}
                           href={sub.href}
                           onClick={() => setMenuOpen(false)}
-                          className="font-sans text-[12px] uppercase tracking-widest text-obsidian/80 hover:text-roots-orange transition-colors"
+                          className="font-sans text-[12px] uppercase tracking-[0.08em] text-obsidian/80 hover:text-roots-orange transition-colors"
                           tabIndex={menuOpen ? 0 : -1}
                         >
                           {sub.label}
@@ -452,7 +442,7 @@ export default function Navbar({ settings }: { settings: any }) {
                   href={link.href}
                   onClick={() => { handleNavClick(link.href); setMenuOpen(false); }}
                   className={cn(
-                    "mobile-nav-link font-serif text-3xl text-obsidian hover:text-roots-orange transition-colors duration-200",
+                    "mobile-nav-link font-sans text-2xl font-medium text-obsidian hover:text-roots-orange transition-colors duration-200",
                     pathname === link.href && "text-roots-orange"
                   )}
                   tabIndex={menuOpen ? 0 : -1}

@@ -17,7 +17,7 @@ export default function ServicesCTA() {
 
         <a
           href="/book"
-          className="inline-block bg-roots-orange text-parchment font-sans text-[12px] uppercase tracking-[0.08em] px-[40px] py-[16px] rounded-md transition-colors hover:bg-roots-orange-dark mt-10"
+          className="btn-primary mt-10"
         >
           Book Appointment
         </a>

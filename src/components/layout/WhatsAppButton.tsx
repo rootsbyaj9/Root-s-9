@@ -31,15 +31,8 @@ export default function WhatsAppButton({ settings }: { settings: SiteSettings | 
       aria-label="Chat with us on WhatsApp"
       className="fixed bottom-[calc(76px+env(safe-area-inset-bottom,0px))] lg:bottom-6 right-4 lg:right-6 z-[9999] group"
     >
-      {/* Slow-pulse ring — draws attention without visual noise */}
-      <span
-        className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 group-hover:opacity-60 transition-opacity"
-        style={{ animation: "slow-ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite" }}
-        aria-hidden="true"
-      />
-
       {/* Main button */}
-      <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.45)] transition-all duration-300 group-hover:shadow-[0_6px_28px_rgba(37,211,102,0.6)] group-hover:-translate-y-1">
+      <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-md transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-0.5">
         {/* WhatsApp SVG icon */}
         <svg
           className="w-7 h-7"

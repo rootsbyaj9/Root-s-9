@@ -145,7 +145,7 @@ export default function FranchiseClient({ cmsData }: FranchiseClientProps) {
               return (
               <div
                 key={idx}
-                className="fade-element bg-linen rounded-2xl p-10 border border-obsidian/[0.06] hover:shadow-lg transition-shadow duration-300 relative group overflow-hidden"
+                className="fade-element bg-linen rounded-lg p-10 border border-obsidian/[0.08] hover:shadow-md transition-shadow duration-300 relative group overflow-hidden"
               >
                 {/* Background decorative number */}
                 <span className="font-serif text-8xl text-obsidian/[0.03] absolute right-0 bottom-0 translate-x-4 translate-y-4 select-none leading-none z-0">
@@ -179,7 +179,7 @@ export default function FranchiseClient({ cmsData }: FranchiseClientProps) {
             />
           </div>
 
-          <div className="mt-16 grid md:grid-cols-2 gap-px bg-parchment/[0.06] rounded-2xl overflow-hidden">
+          <div className="mt-16 grid md:grid-cols-2 gap-px bg-parchment/[0.06] rounded-lg overflow-hidden">
             {(modelPoints as SanityFranchiseModelPoint[]).map((point, idx: number) => (
               <div 
                 key={idx} 
@@ -223,14 +223,14 @@ export default function FranchiseClient({ cmsData }: FranchiseClientProps) {
               href="https://wa.me/919700744357?text=Hi%20Root%27s%20Team!%20I%27m%20interested%20in%20the%20franchise%20opportunity.%20Please%20share%20the%20franchise%20kit."
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-parchment text-obsidian font-sans text-sm font-semibold uppercase tracking-[0.1em] px-8 py-4 rounded-full hover:bg-parchment/90 transition-colors duration-200 inline-flex items-center justify-center gap-2 group"
+              className="bg-parchment text-obsidian font-sans text-sm font-semibold uppercase tracking-[0.08em] px-8 py-4 rounded-sm hover:bg-parchment/90 transition-colors duration-200 inline-flex items-center justify-center gap-2 group"
             >
               WhatsApp Us
               <span className="transform group-hover:translate-x-1 transition-transform">→</span>
             </a>
             <a
               href="mailto:rootsbyaj9@gmail.com?subject=Franchise%20Enquiry%20%E2%80%94%20Root%27s%20The%20Family%20Salon"
-              className="border border-parchment text-parchment font-sans text-sm font-semibold uppercase tracking-[0.1em] px-8 py-4 rounded-full hover:bg-parchment/10 transition-colors duration-200 inline-flex items-center justify-center gap-2"
+              className="border border-parchment text-parchment font-sans text-sm font-semibold uppercase tracking-[0.08em] px-8 py-4 rounded-sm hover:bg-parchment/10 transition-colors duration-200 inline-flex items-center justify-center gap-2"
             >
               Email: rootsbyaj9@gmail.com
             </a>

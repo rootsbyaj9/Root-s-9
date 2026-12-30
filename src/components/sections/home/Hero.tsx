@@ -142,14 +142,12 @@ export default function Hero({ homePageData = {} as SanityHomePageData }: HeroPr
         ref={contentRef}
         className="relative z-20 text-center max-w-4xl px-6 md:px-8 mx-auto flex flex-col items-center pointer-events-auto"
       >
-        {/* Eyebrow — emphasized positioning line */}
+        {/* Eyebrow — clear bold positioning line */}
         <span
-          className="eyebrow-text font-sans uppercase tracking-[0.1em] text-xs sm:text-[13px] font-semibold mb-6 inline-flex items-center gap-3 px-4 py-1.5 rounded-sm border border-[#f2c19f]/40 bg-obsidian/55"
+          className="eyebrow-text font-sans uppercase tracking-[0.1em] text-xs sm:text-sm font-bold mb-6 block"
           style={{ color: "#f2c19f" }}
         >
-          <span className="w-4 h-px bg-[#d96b1f]" aria-hidden="true" />
           {heroEyebrow}
-          <span className="w-4 h-px bg-[#d96b1f]" aria-hidden="true" />
         </span>
 
         {/* Single editorial headline — Italianno calligraphy script */}
